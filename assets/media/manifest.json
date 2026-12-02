@@ -263,5 +263,47 @@
     "repository_path": "assets/media/videos/video-04.mp4",
     "bytes": 9592806,
     "sha256": "1f35e849d2870d2227ffaab2e11527f9cbfd3a9aa6e1854ad4637d70ce77764f"
+  },
+  {
+    "original_archive": "Carousels 2.zip",
+    "original_path": "Carousels 2/12-Aug-2026.pdf",
+    "repository_path": "assets/media/carousels/carousel-04/carousel-04.pdf",
+    "bytes": 4260735,
+    "sha256": "04ca8a2d3d00c2a95c9e7f0cc47b0899397a21d02061bedb09922aeb12821fec"
+  },
+  {
+    "original_archive": "Carousels 2.zip",
+    "original_path": "Carousels 2/24-June-2026.pdf",
+    "repository_path": "assets/media/carousels/carousel-05/carousel-05.pdf",
+    "bytes": 4208802,
+    "sha256": "285fb2a528b6fb2a6a03f505c7c1e0e2b5e0b930973d6148b10dcf209816e860"
+  },
+  {
+    "original_archive": "Carousels 2.zip",
+    "original_path": "Carousels 2/Post 10_April 2026_v2.pdf",
+    "repository_path": "assets/media/carousels/carousel-06/carousel-06.pdf",
+    "bytes": 464563,
+    "sha256": "408ed3cb4a6a1e983d26577a4adc0e7aeea817592f725ffada2d591b57b44ed7"
+  },
+  {
+    "original_archive": "Carousels 2.zip",
+    "original_path": "Carousels 2/Post 11_ARG Case Study.pdf",
+    "repository_path": "assets/media/carousels/carousel-07/carousel-07.pdf",
+    "bytes": 4083603,
+    "sha256": "86c60defbff23e0e59211bee7e5da4e12f048cd7b5ee9f62fd460aad22ae8f7e"
+  },
+  {
+    "original_archive": "Carousels 2.zip",
+    "original_path": "Carousels 2/Post 6_April-2026.pdf",
+    "repository_path": "assets/media/carousels/carousel-08/carousel-08.pdf",
+    "bytes": 388684,
+    "sha256": "333031f8826319300a06d2cc1ac0bdff5f57cf837ca5a7e201e7967fed2d3eaa"
+  },
+  {
+    "original_archive": "Carousels 2.zip",
+    "original_path": "Carousels 2/Post 8_May 2026.pdf",
+    "repository_path": "assets/media/carousels/carousel-09/carousel-09.pdf",
+    "bytes": 4071618,
+    "sha256": "0ff493a34589619ea5b3aec2c7faf655710de6a6c67146cbff6b03e74a03dc70"
   }
 ]
