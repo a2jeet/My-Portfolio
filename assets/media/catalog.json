@@ -150,6 +150,71 @@
       "pages": [
         "../../assets/media/carousels/carousel-03/carousel-03.jpg"
       ]
+    },
+    {
+      "title": "Carousel 4",
+      "src": "../../assets/media/carousels/carousel-04/carousel-04.pdf",
+      "pages": [
+        "../../assets/media/carousels/carousel-04/carousel-04-slide-01.jpg",
+        "../../assets/media/carousels/carousel-04/carousel-04-slide-02.jpg",
+        "../../assets/media/carousels/carousel-04/carousel-04-slide-03.jpg",
+        "../../assets/media/carousels/carousel-04/carousel-04-slide-04.jpg"
+      ]
+    },
+    {
+      "title": "Carousel 5",
+      "src": "../../assets/media/carousels/carousel-05/carousel-05.pdf",
+      "pages": [
+        "../../assets/media/carousels/carousel-05/carousel-05-slide-01.jpg",
+        "../../assets/media/carousels/carousel-05/carousel-05-slide-02.jpg",
+        "../../assets/media/carousels/carousel-05/carousel-05-slide-03.jpg",
+        "../../assets/media/carousels/carousel-05/carousel-05-slide-04.jpg",
+        "../../assets/media/carousels/carousel-05/carousel-05-slide-05.jpg"
+      ]
+    },
+    {
+      "title": "Carousel 6",
+      "src": "../../assets/media/carousels/carousel-06/carousel-06.pdf",
+      "pages": [
+        "../../assets/media/carousels/carousel-06/carousel-06-slide-01.jpg",
+        "../../assets/media/carousels/carousel-06/carousel-06-slide-02.jpg",
+        "../../assets/media/carousels/carousel-06/carousel-06-slide-03.jpg",
+        "../../assets/media/carousels/carousel-06/carousel-06-slide-04.jpg",
+        "../../assets/media/carousels/carousel-06/carousel-06-slide-05.jpg"
+      ]
+    },
+    {
+      "title": "Carousel 7",
+      "src": "../../assets/media/carousels/carousel-07/carousel-07.pdf",
+      "pages": [
+        "../../assets/media/carousels/carousel-07/carousel-07-slide-01.jpg",
+        "../../assets/media/carousels/carousel-07/carousel-07-slide-02.jpg",
+        "../../assets/media/carousels/carousel-07/carousel-07-slide-03.jpg",
+        "../../assets/media/carousels/carousel-07/carousel-07-slide-04.jpg"
+      ]
+    },
+    {
+      "title": "Carousel 8",
+      "src": "../../assets/media/carousels/carousel-08/carousel-08.pdf",
+      "pages": [
+        "../../assets/media/carousels/carousel-08/carousel-08-slide-01.jpg",
+        "../../assets/media/carousels/carousel-08/carousel-08-slide-02.jpg",
+        "../../assets/media/carousels/carousel-08/carousel-08-slide-03.jpg",
+        "../../assets/media/carousels/carousel-08/carousel-08-slide-04.jpg",
+        "../../assets/media/carousels/carousel-08/carousel-08-slide-05.jpg",
+        "../../assets/media/carousels/carousel-08/carousel-08-slide-06.jpg"
+      ]
+    },
+    {
+      "title": "Carousel 9",
+      "src": "../../assets/media/carousels/carousel-09/carousel-09.pdf",
+      "pages": [
+        "../../assets/media/carousels/carousel-09/carousel-09-slide-01.jpg",
+        "../../assets/media/carousels/carousel-09/carousel-09-slide-02.jpg",
+        "../../assets/media/carousels/carousel-09/carousel-09-slide-03.jpg",
+        "../../assets/media/carousels/carousel-09/carousel-09-slide-04.jpg",
+        "../../assets/media/carousels/carousel-09/carousel-09-slide-05.jpg"
+      ]
     }
   ],
   "videos": [
