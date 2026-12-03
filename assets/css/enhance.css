@@ -1,0 +1,143 @@
+/* enhance.css — components added in the 2026 portfolio refresh.
+   Loaded last on every page; builds on the --pf-* tokens in system.css. */
+
+/* ---------- Shared ---------- */
+.btn.ghost{background:transparent!important;color:var(--pf-ink)!important;border:1.5px solid var(--pf-line)!important}
+.btn.ghost:hover{border-color:var(--pf-ink)!important;transform:translateY(-1px)}
+.ak-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:28px}
+.ak-text-link{font-weight:700;color:var(--pf-accent);text-decoration:none}
+.ak-text-link:hover{text-decoration:underline;text-underline-offset:4px}
+.ak-lead{font-size:clamp(17px,1.35vw,20px)!important;color:var(--pf-ink-2)}
+.ak-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:40px}
+.ak-head p{max-width:420px;margin:0}
+.ak-head .section-title{margin:10px 0 0}
+.ak-link{display:inline-block;margin-top:auto;padding-top:14px;font-size:14px;font-weight:700;color:var(--pf-accent)}
+.timeline-row time,.ak-job time{font-family:Inter,system-ui,sans-serif!important}
+.pf-resume-link{display:none!important}
+@media(max-width:860px){.pf-links.open .pf-resume-link{display:block!important}}
+.reveal.visible,.reveal{opacity:1}
+
+/* ---------- Home hero ---------- */
+.ak-hero{padding:clamp(48px,7vw,96px) 0 clamp(40px,5vw,64px);background:linear-gradient(180deg,#fff 0%,var(--pf-bg) 100%)}
+.ak-hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,5vw,72px);align-items:center}
+.ak-hero h1{font-size:clamp(40px,5.2vw,72px)!important;line-height:1.02!important;letter-spacing:-.045em!important;margin:22px 0!important;max-width:15ch}
+.ak-contact-line{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 0;font-size:14px}
+.ak-contact-line a{color:var(--pf-ink-2);font-weight:600;text-decoration:none}
+.ak-contact-line a:hover{color:var(--pf-accent)}
+.ak-contact-line span{color:var(--pf-line)}
+.ak-hero-visual{position:relative;display:block;border-radius:24px;overflow:hidden;background:var(--pf-soft-2);box-shadow:var(--pf-shadow);aspect-ratio:4/3}
+.ak-hero-visual img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
+.ak-hero-visual:hover img{transform:scale(1.03)}
+.ak-hero-visual span{position:absolute;left:16px;bottom:16px;background:rgba(17,29,48,.88);color:#fff;font-size:12px;font-weight:700;padding:8px 14px;border-radius:999px;backdrop-filter:blur(8px)}
+
+/* ---------- Stats ---------- */
+.ak-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:clamp(40px,5vw,64px);border:1px solid var(--pf-line);border-radius:20px;background:#fff;overflow:hidden}
+.ak-stats div{padding:24px 26px;border-right:1px solid var(--pf-line)}
+.ak-stats div:last-child{border-right:0}
+.ak-stats strong{display:block;font-size:clamp(32px,3.2vw,44px);line-height:1;font-weight:700;letter-spacing:-.04em;color:var(--pf-ink)}
+.ak-stats span{display:block;margin-top:10px;font-size:13.5px;line-height:1.5;color:var(--pf-muted)}
+
+/* ---------- Case cards ---------- */
+.ak-case-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.ak-case a{display:flex;flex-direction:column;height:100%;background:#fff;border:1px solid var(--pf-line);border-radius:20px;overflow:hidden;color:inherit;text-decoration:none;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.ak-case a:hover{transform:translateY(-4px);box-shadow:var(--pf-shadow);border-color:#c5d3ea}
+.ak-case-img{aspect-ratio:16/10;background:var(--pf-soft-2);overflow:hidden}
+.ak-case-img img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.ak-case-body{display:flex;flex-direction:column;flex:1;padding:22px 24px 24px}
+.ak-case-body small,.ak-cat-body small{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--pf-accent)}
+.ak-case-body h3{font-size:22px!important;margin:10px 0 8px!important}
+.ak-case-body p{font-size:15px;margin:0 0 14px}
+.ak-tags{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0}
+.ak-tags li{font-size:12px;font-weight:600;color:var(--pf-ink-2);background:var(--pf-soft);border-radius:999px;padding:5px 10px}
+.ak-more{margin:32px 0 0;text-align:center}
+
+/* ---------- Pillars ---------- */
+.ak-pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.ak-pillar{background:#fff;border:1px solid var(--pf-line);border-radius:20px;padding:28px}
+.ak-pillar b{font-size:13px;color:var(--pf-accent);letter-spacing:.08em}
+.ak-pillar h3{font-size:22px!important;margin:10px 0 14px!important}
+.ak-pillar ul,.ak-job ul{margin:0;padding-left:18px}
+.ak-pillar li,.ak-job li{color:var(--pf-ink-2);line-height:1.65;margin:6px 0;font-size:15px}
+
+/* ---------- Category cards ---------- */
+.ak-cat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.ak-cat{display:flex;flex-direction:column;background:#fff;border:1px solid var(--pf-line);border-radius:20px;overflow:hidden;color:inherit;text-decoration:none;transition:transform .25s ease,box-shadow .25s ease}
+.ak-cat:hover{transform:translateY(-4px);box-shadow:var(--pf-shadow)}
+.ak-cat-img{aspect-ratio:16/10;overflow:hidden;background:var(--pf-soft)}
+.ak-cat-img img{width:100%;height:100%;object-fit:cover;display:block}
+.ak-cat-body{display:flex;flex-direction:column;flex:1;padding:20px 22px 22px}
+.ak-cat-body h3{font-size:20px!important;margin:8px 0 6px!important}
+.ak-cat-body p{font-size:14.5px;margin:0}
+
+/* ---------- CTA band ---------- */
+.ak-cta{background:linear-gradient(120deg,#1245B6 0%,#1859E6 60%,#3B7BFF 100%);color:#fff;padding:clamp(56px,7vw,88px) 0}
+.ak-cta .container{display:flex;justify-content:space-between;align-items:center;gap:40px}
+.ak-cta h2{color:#fff!important;font-size:clamp(28px,3.2vw,44px)!important;max-width:20ch;margin:12px 0!important}
+.ak-cta p{color:#E3ECFF!important;max-width:560px;margin:0}
+.ak-cta .eyebrow{color:#fff!important}.ak-cta .eyebrow:before{background:#fff!important}
+.ak-cta-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;flex-shrink:0}
+.ak-cta .btn.accent{background:#fff!important;color:var(--pf-navy)!important;border-color:#fff!important}.ak-cta .btn.ghost{color:#fff!important;border-color:rgba(255,255,255,.5)!important}
+.ak-cta .btn.ghost:hover{border-color:#fff!important}
+.ak-cta .ak-text-link{color:#fff}
+
+/* ---------- About ---------- */
+.ak-about-hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(300px,.7fr);gap:clamp(32px,6vw,88px);align-items:start}
+.ak-about-hero h1{font-size:clamp(36px,4.4vw,60px)!important;line-height:1.05!important;margin:16px 0 22px!important}
+.ak-profile{background:var(--pf-navy);color:#fff;border-radius:24px;padding:32px;position:sticky;top:100px}
+.ak-monogram{width:84px;height:84px;border-radius:22px;display:grid;place-items:center;background:var(--pf-accent);font-weight:700;font-size:32px;letter-spacing:-.02em}
+.ak-profile h2{color:#fff!important;font-size:28px!important;margin:22px 0 4px!important}
+.ak-profile-role{color:#8fb3ff!important;font-weight:700;margin:0}
+.ak-profile-sub{color:#c9d4e8!important;font-size:14px;margin:4px 0 20px}
+.ak-profile dl{margin:0;border-top:1px solid #2a3a57}
+.ak-profile dl div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid #2a3a57;font-size:14px}
+.ak-profile dt{color:#8fa0bd}.ak-profile dd{margin:0;text-align:right;color:#fff;font-weight:600}
+.ak-profile-links{display:flex;gap:18px;margin-top:20px}
+.ak-profile-links a{color:#fff;font-weight:700;font-size:14px}
+.ak-about .ak-stats{margin-top:56px}
+.ak-timeline{margin-top:40px;border-top:1px solid var(--pf-line)}
+.ak-job{display:grid;grid-template-columns:190px minmax(0,1fr);gap:32px;padding:36px 0;border-bottom:1px solid var(--pf-line)}
+.ak-job time{font-weight:700;color:var(--pf-accent);font-size:14px;padding-top:6px}
+.ak-job h3{font-size:24px!important;margin:0 0 4px!important}
+.ak-job b{display:block;color:var(--pf-muted);font-weight:600;margin-bottom:12px}
+.ak-two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,88px)}
+.ak-two h2{font-size:clamp(28px,3vw,40px)!important;margin:12px 0 24px!important}
+.ak-tools{margin:0}
+.ak-tools div{display:grid;grid-template-columns:170px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--pf-line)}
+.ak-tools dt{font-weight:700;color:var(--pf-ink)}.ak-tools dd{margin:0;color:var(--pf-ink-2)}
+.ak-edu{list-style:none;margin:0;padding:0}
+.ak-edu li{padding:14px 0;border-bottom:1px solid var(--pf-line)}
+.ak-edu b{display:block;color:var(--pf-ink)}.ak-edu span{color:var(--pf-muted);font-size:14px}
+
+/* ---------- Contact ---------- */
+.ak-direct{list-style:none;margin:0 0 8px;padding:0}
+.ak-direct li{padding:14px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+.ak-direct small{display:block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.7;margin-bottom:4px}
+.ak-direct a,.ak-direct span{font-weight:600;font-size:16px;color:inherit;text-decoration:none}
+.ak-direct a:hover{text-decoration:underline}
+#formStatus{min-height:1.5em;font-size:14px}
+
+/* ---------- Responsive ---------- */
+@media(max-width:1080px){
+  .ak-case-grid,.ak-cat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:900px){
+  .ak-hero-grid,.ak-about-hero,.ak-two{grid-template-columns:1fr}
+  .ak-profile{position:static}
+  .ak-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ak-stats div:nth-child(2){border-right:0}
+  .ak-stats div:nth-child(-n+2){border-bottom:1px solid var(--pf-line)}
+  .ak-pillars{grid-template-columns:1fr}
+  .ak-head{flex-direction:column;align-items:flex-start}
+  .ak-cta .container{flex-direction:column;align-items:flex-start}
+  .ak-job{grid-template-columns:1fr;gap:8px}
+}
+@media(max-width:640px){
+  .ak-case-grid,.ak-cat-grid{grid-template-columns:1fr}
+  .ak-tools div{grid-template-columns:1fr;gap:4px}
+  .ak-hero h1{font-size:clamp(34px,10vw,44px)!important}
+}
+@media(prefers-reduced-motion:reduce){.ak-case a,.ak-cat,.ak-hero-visual img{transition:none}}
+
+/* Case-study reflection blocks sit on navy: keep their button readable. */
+.reflection .btn{background:#fff!important;color:var(--pf-navy)!important;border-color:#fff!important}
+.reflection .btn:hover{background:var(--pf-soft-2)!important}
