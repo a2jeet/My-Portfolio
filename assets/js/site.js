@@ -23,7 +23,7 @@ var CASES = [
     tags: ["Guest-first flows", "Long-form UX", "Mobile"], img: W + "/uiux/nama-services/thumbnail.png" },
   { slug: "colina", title: "Colina Insurance Customer Portal", type: "Insurance · Customer self-service",
     line: "Life, health, auto, home and marine policies organised into one calm account experience with claims and service requests.",
-    tags: ["Insurance UX", "Information architecture", "Web app"], img: W + "/uiux/colina-portal/thumbnail.png" },
+    tags: ["Insurance UX", "Information architecture", "Web app"], img: W + "/uiux/colina-portal/thumbnail.jpg" },
   { slug: "ahi", title: "AHI Legacy Modernization", type: "Enterprise · Legacy modernization",
     line: "A cross-platform Microsoft UWP redesign of a legacy ration-management system, with clearer navigation and onboarding.",
     tags: ["Enterprise UX", "Modernization", "Desktop"], img: W + "/uiux/ahi/thumbnail.png" },
