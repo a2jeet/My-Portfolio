@@ -30,7 +30,7 @@ assets/
     │   ├── colina-portal/  thumbnail, banner, screens/          (page: /projects/colina/)
     │   ├── ahi/            thumbnail, banner, screens/
     │   ├── bambucorn/      thumbnail, banner, screens/
-    │   └── bfc/            thumbnail  (+ bfc-walkthrough.mp4 when available)
+    │   └── bfc/            thumbnail, bfc-walkthrough.mp4 + poster, screens/
     ├── website/            damco/ achieva/ cab/ colina/ esprinto/   →  /work/website/<name>/
     ├── social/
     │   ├── posts/          post-01 … post-30
@@ -55,6 +55,6 @@ assets/
 | Home / About / Work / Contact text | `assets/js/site.js` (`CASES`, `CATEGORIES`, `home()`, `about()` …) |
 | Header, footer, email, LinkedIn | `assets/js/shell.js` and `PROFILE` in `site.js` |
 | A case study | `projects/<name>/index.html` |
-| BFC walkthrough video | add `assets/work/uiux/bfc/bfc-walkthrough.mp4` — the section appears automatically |
+| BFC walkthrough video | replace `assets/work/uiux/bfc/bfc-walkthrough.mp4` (keep the name) |
 
 `sitemap.xml` and `robots.txt` are at the root for search engines.
