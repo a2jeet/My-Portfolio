@@ -1,4 +1,4 @@
-# Ajeet Kumar — Portfolio
+# Ajeet Kumar – Portfolio
 
 Static multi-page portfolio (HTML, CSS, vanilla JavaScript). No build step.
 

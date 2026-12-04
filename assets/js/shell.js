@@ -27,7 +27,7 @@
 
   function footer() {
     return '<footer class="pf-footer"><div class="container"><div class="pf-footer-grid">' +
-      '<div><h3>Design with purpose. Deliver with impact.</h3><p>UI/UX Design Manager with 17+ years across enterprise products, design systems, websites and brand — leading teams that turn complex problems into clear experiences.</p></div>' +
+      '<div><h3>Design with purpose. Deliver with impact.</h3><p>UI/UX Design Manager with 17+ years across enterprise products, design systems, websites and brand – leading teams that turn complex problems into clear experiences.</p></div>' +
       '<div><strong>Explore</strong><a href="' + u('/work/index.html') + '">Selected work</a><a href="' + u('/work/uiux/index.html') + '">Case studies</a><a href="' + u('/about/index.html') + '">About me</a><a href="' + u('/contact/index.html') + '">Contact</a></div>' +
       '<div><strong>Connect</strong><a href="mailto:' + EMAIL + '">' + EMAIL + '</a><a href="' + LINKEDIN + '" target="_blank" rel="noopener">LinkedIn ↗</a><a href="' + RESUME + '" target="_blank" rel="noopener">Download résumé (PDF)</a></div>' +
       '</div><small>© ' + new Date().getFullYear() + ' Ajeet Kumar · Greater Noida West, India</small></div></footer>';

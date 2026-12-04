@@ -10,7 +10,7 @@
   if(dialog){
     const image=document.getElementById('artworkImage'),title=document.getElementById('artworkTitle'),count=document.getElementById('slideCount'),prev=document.getElementById('previousSlide'),next=document.getElementById('nextSlide'),download=document.getElementById('downloadArtwork');
     let pages=[],index=0,origin;
-    function show(){image.src=pages[index];image.alt=title.textContent+(pages.length>1?' — slide '+(index+1):'');count.textContent=pages.length>1?'Slide '+(index+1)+' of '+pages.length:'Full artwork';prev.hidden=next.hidden=pages.length===1;prev.disabled=index===0;next.disabled=index===pages.length-1;}
+    function show(){image.src=pages[index];image.alt=title.textContent+(pages.length>1?' – slide '+(index+1):'');count.textContent=pages.length>1?'Slide '+(index+1)+' of '+pages.length:'Full artwork';prev.hidden=next.hidden=pages.length===1;prev.disabled=index===0;next.disabled=index===pages.length-1;}
     document.querySelectorAll('.media-thumb').forEach(button=>button.addEventListener('click',()=>{if(!dialog.showModal){window.location.href=button.dataset.source;return;}origin=button;pages=JSON.parse(button.dataset.pages);index=0;title.textContent=button.dataset.title;download.href=button.dataset.source;show();dialog.showModal();}));
     prev.addEventListener('click',()=>{if(index>0){index--;show();}});next.addEventListener('click',()=>{if(index<pages.length-1){index++;show();}});
     document.getElementById('closeArtwork').addEventListener('click',()=>dialog.close());

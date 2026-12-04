@@ -1,4 +1,4 @@
-/* enhance.css — components added in the 2026 portfolio refresh.
+/* enhance.css – components added in the 2026 portfolio refresh.
    Loaded last on every page; builds on the --pf-* tokens in system.css. */
 
 /* ---------- Shared ---------- */
@@ -141,3 +141,23 @@
 /* Case-study reflection blocks sit on navy: keep their button readable. */
 .reflection .btn{background:#fff!important;color:var(--pf-navy)!important;border-color:#fff!important}
 .reflection .btn:hover{background:var(--pf-soft-2)!important}
+
+/* Nav: align text links and the Work dropdown button on one baseline. */
+.pf-links>a,.pf-work>button{display:inline-flex!important;align-items:center;min-height:44px;padding-top:0!important;padding-bottom:0!important;line-height:1!important;vertical-align:middle}
+.pf-work{display:flex;align-items:center}
+@media(max-width:860px){.pf-links>a,.pf-work>button{display:flex!important;padding:12px!important;min-height:44px}.pf-work{display:block}}
+.pf-links>a.pf-resume-link{display:none!important}
+@media(max-width:860px){.pf-links.open>a.pf-resume-link{display:flex!important}}
+
+/* Results: headline metrics on case-study pages */
+.ak-hero-stats{display:flex;flex-wrap:wrap;gap:0;margin-top:28px;border:1px solid var(--pf-line);border-radius:18px;background:#fff;overflow:hidden;width:fit-content;max-width:100%}
+.ak-hero-stats div{padding:18px 26px;border-right:1px solid var(--pf-line)}
+.ak-hero-stats div:last-child{border-right:0}
+.ak-hero-stats strong{display:block;font-size:34px;line-height:1;font-weight:700;letter-spacing:-.03em;color:var(--pf-accent)}
+.ak-hero-stats span{display:block;margin-top:8px;font-size:13px;color:var(--pf-muted)}
+.ak-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
+.ak-results article{background:var(--pf-navy);color:#fff;border-radius:18px;padding:28px}
+.ak-results small{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#8fb3ff}
+.ak-results strong{display:block;font-size:clamp(44px,5vw,64px);line-height:1;font-weight:700;letter-spacing:-.04em;margin:12px 0 10px;color:#fff}
+.ak-results p{color:#c9d4e8!important;margin:0}
+@media(max-width:640px){.ak-results{grid-template-columns:1fr}.ak-hero-stats div{flex:1 1 50%;border-bottom:1px solid var(--pf-line)}}
