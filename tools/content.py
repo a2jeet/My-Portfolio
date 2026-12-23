@@ -304,10 +304,10 @@ EVENT=[("1","InsurTech booth and standee","One headline to stop people, one diag
 
 # ---- Home page: clients, skills, tools -------------------------------------
 # (name, logo file in assets/img/clients or "", link to a project or "", show the name beside the logo?)
-CLIENTS=[("AXA","axa.svg","",False),("SOLIDWORKS","solidworks.webp","",False),("Symantec","symantec.svg","",True),("Informatica","informatica.svg","",True),("Extreme Networks","extreme.webp","",False),
- ("Sagicor","sagicor.webp","",False),("Colina Insurance","colina.webp","projects/colina/",False),("United Automobile Insurance Company","uaic.webp","",False),("Xponance","xponance.webp","",False),("Aapryl","aapryl.webp","",False),
- ("BFC Software","bfc.webp","projects/bfc/",False),("AutoCrib","autocrib.webp","",False),("Cloudnine Hospitals","cloudnine.webp","",False),("e-Sprinto","esprinto.webp","work/website/esprinto/",False),("Bambucorn","bambucorn.webp","projects/bambucorn/",False),
- ("Caribbean Assurance Brokers","","work/website/cab/",True),("Animal Health International","","projects/ahi/",True),("Kodacars","","",True),("Garuda Aviation","","",True),("FSI","","",True)]
+CLIENTS=[("Sagicor","sagicor.webp","",False), ("Colina Insurance","colina.webp","projects/colina/",False), ("United Automobile Insurance Company","uaic.webp","",False), ("Xponance","xponance.webp","",False), ("Aapryl","aapryl.webp","",False),
+ ("BFC Software","bfc.webp","projects/bfc/",False), ("AutoCrib","autocrib.webp","",False), ("Cloudnine Hospitals","cloudnine.webp","",False), ("e-Sprinto","esprinto.webp","work/website/esprinto/",False), ("Bambucorn","bambucorn.webp","projects/bambucorn/",False),
+ ("Caribbean Assurance Brokers","cab.webp","work/website/cab/",False), ("SOLIDWORKS","solidworks.webp","",False), ("Garuda Aviation","garuda.webp","",False), ("AXA","axa.svg","",False), ("Animal Health International","ahi.webp","projects/ahi/",False),
+ ("Extreme Networks","extreme.webp","",False), ("Kodacars","","",True), ("Informatica","informatica.svg","",True), ("FSI","","",True), ("Symantec","symantec.svg","",True)]
 SKILLS=[("Discover","Find the real problem",["Stakeholder alignment","User research","Journey mapping","Heuristic evaluation"]),
  ("Define","Give it a shape",["Information architecture","User flows","Wireframing","Content hierarchy"]),
  ("Design","Make it clear",["UI and interaction design","Design systems and UI kits","Responsive web and mobile","Prototyping","Accessibility (WCAG)"]),
