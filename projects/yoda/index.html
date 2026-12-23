@@ -1,113 +1,39 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Yoda airport mobility and parking experience – UI/UX case study by Ajeet Kumar">
-  <title>Yoda Airport Mobility Case Study | Ajeet Kumar</title>
-  <link rel="stylesheet" href="../../assets/css/style.css">
-  <link rel="stylesheet" href="../../assets/css/system.css">
-  <style>
-    /* Keep the complete artwork visible; never enlarge it to fill a fixed height. */
-    body[data-page="yoda"] .yoda-hero.has-banner{
-      display:grid;isolation:isolate;padding:0;background:#14213b!important;
-    }
-    .yoda-hero.has-banner .yoda-banner{
-      grid-area:1 / 1;align-self:center;position:static;
-      display:block;width:100%;height:auto;max-width:100%;
-    }
-    .yoda-hero.has-banner .yoda-hero-grid{
-      grid-area:1 / 1;align-self:center;position:relative;z-index:1;
-      display:block;width:90%;max-width:1728px;min-height:0;
-      margin-inline:auto;padding-block:36px;
-    }
-    .yoda-hero.has-banner .yoda-hero-grid>div:first-child{
-      width:38%;max-width:580px;padding:0;border-radius:0;background:none;
-    }
-    .yoda-hero.has-banner h1{
-      font-size:clamp(38px,3.3vw,64px);line-height:1.08;
-      letter-spacing:-.035em;margin:18px 0 24px;
-    }
-    .yoda-hero.has-banner h1 i{color:#b9d8ff;white-space:nowrap}
-    .yoda-hero.has-banner .eyebrow{color:#b9d8ff;font-size:11px;letter-spacing:.12em}
-    .yoda-hero.has-banner .eyebrow:before{background:#b9d8ff}
-    .yoda-hero.has-banner .breadcrumbs{margin-bottom:24px;color:#d5deed;font-size:11px}
-    .yoda-hero.has-banner p{font-size:clamp(14px,1vw,17px);line-height:1.7;margin:0;max-width:460px}
-    .yoda-hero.has-banner .hero-actions{display:flex;flex-wrap:wrap;gap:18px 24px;margin-top:28px}
-    .yoda-hero.has-banner .hero-actions .btn{padding:12px 18px;font-size:10px}
-    .yoda-hero.has-banner .text-link{font-size:11px;color:#fff}
-    @media(max-width:1199px){
-      body[data-page="yoda"] .yoda-hero.has-banner{display:flex;flex-direction:column}
-      .yoda-hero.has-banner .yoda-hero-grid{
-        width:calc(100% - 48px);padding-block:48px;margin-inline:auto;
-      }
-      .yoda-hero.has-banner .yoda-hero-grid>div:first-child{width:100%;max-width:680px}
-      .yoda-hero.has-banner h1{font-size:clamp(34px,5.5vw,58px)}
-      .yoda-hero.has-banner p{max-width:600px}
-      .yoda-hero.has-banner .yoda-banner{order:1;width:100%;height:auto}
-    }
-    @media(max-width:560px){
-      .yoda-hero.has-banner .yoda-hero-grid{padding-block:36px}
-      .yoda-hero.has-banner .hero-actions{align-items:flex-start;gap:18px}
-      .yoda-hero.has-banner .breadcrumbs{margin-bottom:20px}
-    }
-
-    .yoda-case .yoda-section-lead{max-width:760px;font-size:17px;line-height:1.8}
-    .yoda-case .yoda-wireframes{background:#f5f5f5}
-    .yoda-wire-layout{display:grid;grid-template-columns:minmax(230px,.8fr) minmax(0,1.6fr);gap:clamp(32px,6vw,88px);align-items:start;margin-top:48px}
-    .yoda-design-notes{position:sticky;top:88px}
-    .yoda-design-notes article{padding:24px 0;border-top:1px solid #d8dce2}
-    .yoda-design-notes article span{font-size:10px;font-weight:700;letter-spacing:.1em;color:#666b75}
-    .yoda-design-notes h3,.yoda-experience-notes h3{font-size:24px;line-height:1.25;margin:12px 0}
-    .yoda-design-notes p{margin:0;line-height:1.8}
-    .yoda-design-notes .text-link{display:inline-block;margin-top:24px;color:#4936a0}
-    .yoda-wire-showcase{margin:0;min-width:0}
-    .yoda-wire-showcase img,.yoda-app-showcase img{display:block;width:100%;max-width:100%;height:auto}
-    .yoda-wire-showcase img{border:1px solid #e1e3e6;border-radius:12px}
-    .yoda-wire-showcase figcaption{margin-top:16px;font-size:12px;color:#666b75}
-    .yoda-case .yoda-experience{background:linear-gradient(135deg,#557cec 0%,#719af4 55%,#4d73db 100%);color:#101c40}
-    .yoda-experience .eyebrow{color:#14285b}
-    .yoda-experience .eyebrow:before{background:#14285b}
-    .yoda-experience .case-intro-grid{align-items:center;gap:48px}
-    .yoda-experience .case-intro-grid p,.yoda-experience-notes p{color:#14254e;font-size:16px;line-height:1.8}
-    .yoda-app-showcase{margin:48px 0 0}
-    .yoda-app-showcase img{border-radius:16px}
-    .yoda-experience-notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:36px}
-    .yoda-experience-notes article{border-top:1px solid #20397655;padding-top:16px}
-    .yoda-experience-notes h3{font-size:22px}
-    .yoda-experience-notes p{font-size:14px;margin-bottom:0}
-    @media(max-width:900px){
-      .yoda-wire-layout{grid-template-columns:1fr}
-      .yoda-design-notes{position:static}
-      .yoda-wire-showcase{width:100%;max-width:720px;margin-inline:auto}
-      .yoda-experience .case-intro-grid{gap:16px}
-      .yoda-experience-notes{grid-template-columns:1fr;gap:20px}
-    }
-  </style>
-<link rel="stylesheet" href="../../assets/css/refinement.css">
-<link rel="icon" href="../../assets/site/favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#111D30"><link rel="canonical" href="https://a2jeet.com/projects/yoda/"><meta property="og:type" content="website"><meta property="og:site_name" content="Ajeet Kumar – Portfolio"><meta property="og:title" content="Yoda Airport Mobility Case Study | Ajeet Kumar"><meta property="og:description" content="Yoda airport mobility and parking experience – UI/UX case study by Ajeet Kumar"><meta property="og:url" content="https://a2jeet.com/projects/yoda/"><meta property="og:image" content="https://a2jeet.com/assets/site/og-image.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="../../assets/css/enhance.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yoda airport mobility | Ajeet Kumar</title>
+<meta name="description" content="Parking, shuttle, valet and car rental, joined into one journey for the traveller and the attendant holding their keys.">
+<link rel="canonical" href="https://a2jeet.com/projects/yoda/">
+<meta name="theme-color" content="#0b4a37">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Yoda airport mobility | Ajeet Kumar">
+<meta property="og:description" content="Parking, shuttle, valet and car rental, joined into one journey for the traveller and the attendant holding their keys.">
+<meta property="og:url" content="https://a2jeet.com/projects/yoda/">
+<meta property="og:image" content="https://a2jeet.com/assets/site/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/site/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css">
 </head>
-<body data-page="yoda">
-  <div id="app"></div>
-  <script>window.SITE_ROOT="../..";</script>
-  <script src="../../assets/js/site.js"></script>
-  <script>
-    (function () {
-      var hero = document.querySelector('.yoda-hero');
-      if (!hero) return;
-      var banner = new Image();
-      banner.className = 'yoda-banner';
-      banner.alt = 'Yoda airport mobility app multi-screen mockup';
-      banner.fetchPriority = 'high';
-      banner.onload = function () {
-        var screens = hero.querySelector('.xd-hero-screens');
-        if (screens) screens.remove();
-        hero.prepend(banner);
-        hero.classList.add('has-banner');
-      };
-      banner.src = '../../assets/work/uiux/yoda/banner.png';
-    })();
-  </script>
-  <script src="../../assets/js/shell.js"></script>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><a class="name" href="../../index.html">Ajeet Kumar</a><nav aria-label="Main"><a href="../../work/index.html" aria-current="page">Work</a><a href="../../about/index.html">About</a><a href="../../contact/index.html">Contact</a></nav></div></header>
+<main id="main">
+<section class="case-top"><div class="wrap"><a class="back" href="../../work/uiux/index.html">All product case studies</a><h1>One airport trip. Two apps that never lose the car.</h1><div class="row"><p class="lead">Travellers leave a car, catch a shuttle, fly and come back. Yoda connects those steps, and gives attendants the tools to look after every car and key in between.</p><dl class="meta"><dt>Client</dt><dd>Yoda</dd><dt>My role</dt><dd>UX and UI design</dd><dt>Platform</dt><dd>Mobile, traveller and attendant apps</dd><dt>Sector</dt><dd>Airport mobility</dd></dl></div></div></section>
+<div class="cover"><img src="../../assets/img/screens/yoda-banner.webp" alt="Four Yoda app screens in front of an airport terminal at night" width="2154" height="730" fetchpriority="high"></div>
+<div class="wrap"><dl class="numbers" style="--n:3"><div><dt>4</dt><dd>services in one trip: parking, shuttle, valet and car rental</dd></div><div><dt>2</dt><dd>apps, one for travellers and one for attendants, sharing a design system</dd></div><div><dt>3</dt><dd>stages always in view: parking gate, valet, shuttle</dd></div></dl></div>
+<section class="section mist"><div class="wrap split"><h2>Handing a stranger your keys is the worst part of the trip.</h2><div class="prose"><p>A traveller with a flight to catch needs certainty: a space, a ride to the terminal, and a car that is there on return. Usually those are three separate bookings, and the car disappears from view the moment it is handed over.</p><p>Attendants have the opposite problem. Dozens of cars and keys move at once, and memory and paper do not scale.</p><p>I treated it as one service with two sides. Every action an attendant takes should become reassurance for the traveller.</p></div></div></section>
+<section class="section" style="padding-bottom:0"><div class="wrap"><h2>One journey, five handovers</h2><ol class="flow" style="--n:5"><li><b>Book</b><span>Parking and shuttle together</span></li><li><b>Arrive</b><span>Valet check-in at the gate</span></li><li><b>Scan</b><span>Car, key and bay are matched</span></li><li><b>Travel</b><span>Rent a car at the destination</span></li><li><b>Return</b><span>The car is ready on landing</span></li></ol></div></section>
+<section class="section"><div class="wrap"><div class="head"><h2>Three decisions that shaped it</h2></div><article class="decision"><div class="words"><h3>Turn the trip into a single line</h3><p class="why">Parking gate, valet, shuttle. The same three-stage tracker stays at the top of the traveller’s screen, so “where am I, and what’s next?” is always answered.</p><p class="cost"><strong>The trade-off.</strong> Promotions for other services move below the trip. Revenue features wait until the traveller is calm.</p></div><div class="pic bare"><a href="../../assets/img/screens/yoda-progress.webp" data-zoom="case"><img src="../../assets/img/screens/yoda-progress.webp" alt="Yoda traveller app with gate, valet and shuttle progress tracker" width="688" height="700" loading="lazy" decoding="async"></a></div></article><article class="decision flip"><div class="words"><h3>Give each role its own app</h3><p class="why">Travellers think in trips. Attendants think in queues. Splitting the apps let the attendant dashboard open on cars due in and out today, with pickup and repark actions on each row.</p><p class="cost"><strong>The trade-off.</strong> Two navigation models to maintain. Shared cards, buttons and status styles keep the cost down.</p></div><div class="pic bare"><a href="../../assets/img/screens/yoda-two-apps.webp" data-zoom="case"><img src="../../assets/img/screens/yoda-two-apps.webp" alt="Attendant car list and dashboard beside the traveller welcome screen" width="806" height="730" loading="lazy" decoding="async"></a></div></article><article class="decision"><div class="words"><h3>Make a scan the proof of custody</h3><p class="why">The attendant scans the key tag, then the valet bay. Each scan confirms on screen before the handover can be marked done, so car, key and place stay matched.</p><p class="cost"><strong>The trade-off.</strong> It adds a step to every handover. In return, nobody has to remember where a key went.</p></div><div class="pic bare"><a href="../../assets/img/screens/yoda-scan.webp" data-zoom="case"><img src="../../assets/img/screens/yoda-scan.webp" alt="Attendant screen confirming key tag and valet parking scans" width="520" height="640" loading="lazy" decoding="async"></a></div></article></div></section>
+<section class="section mist"><div class="wrap"><div class="head"><h2>Selected screens</h2><p>Select any screen to see it full size.</p></div><figure><a href="../../assets/img/screens/yoda-app.webp" data-zoom="case"><img src="../../assets/img/screens/yoda-app.webp" alt="Yoda app screens: shuttle arrival, outgoing cars, welcome and valet scan" width="1448" height="1086" loading="lazy" decoding="async"></a></figure></div></section>
+<section class="section result"><div class="wrap split"><h2>A design that connects every handover.</h2><div class="points"><div><h3>For travellers</h3><p>Booking, custody and shuttle status live in one place, from the car park to the return flight.</p></div><div><h3>For attendants</h3><p>Clear queues and scan steps replace paper and recall.</p></div><div><h3>For the business</h3><p>Parked cars and empty bays can earn money through rental, inside the same trip.</p></div></div></div></section>
+<section class="section"><div class="wrap pair" style="align-items:start"><div><h2>What I took from it</h2><p class="prose soft" style="margin-top:20px">The strongest feature isn’t booking. It is continuity. Trust comes from never having to ask what happens next.</p></div><div><h2>What I’d track</h2><ul class="measure"><li>Time from car park to terminal</li><li>Calls asking “where is my car?”</li><li>Car and key mismatches per week</li><li>Share of parked cars offered for rent</li></ul></div></div></section>
+<section class="section mist"><div class="wrap"><a class="next" href="../../projects/medc/index.html"><div><p class="soft">Next project</p><h2>Electricity, without the office visit.</h2></div><img src="../../assets/img/covers/medc.webp" alt="Nama Services app: tariff lookup, dashboard, document upload and menu" width="1600" height="1000" loading="lazy" decoding="async"></a></div></section>
+</main>
+<footer class="close"><div class="wrap"><div class="cols"><div><h2>Need someone to lead design, end to end?</h2><p class="lead">I’m open to senior design leadership roles. I’m happy to walk you through any project here, including what I’d do differently.</p></div>
+<div class="actions"><a class="btn" href="mailto:a2jeet@gmail.com?subject=Design%20leadership%20role">Email Ajeet</a><a class="btn line" href="../../assets/docs/Ajeet-Kumar-Resume.pdf">Download résumé</a></div></div><div class="foot"><span>Ajeet Kumar, Greater Noida West, India</span><a href="mailto:a2jeet@gmail.com">a2jeet@gmail.com</a><a href="tel:+919971675324">+91 99716 75324</a><a href="https://www.linkedin.com/in/a2jeet/">LinkedIn</a><a href="../../assets/docs/Ajeet-Kumar-Resume.pdf">Résumé</a></div></div></footer>
+<script src="../../assets/js/site.js" defer></script>
 </body>
 </html>
