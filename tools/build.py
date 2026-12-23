@@ -38,8 +38,9 @@ def write(path, title, desc, body, nav="", close=True, og="assets/site/og-image.
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
+<meta name="robots" content="noindex, nofollow, noimageindex">
 <link rel="canonical" href="{url}">
-<meta name="theme-color" content="#0b4a37">
+<meta name="theme-color" content="#4b33f0">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
@@ -90,6 +91,12 @@ def story(c, base, nxt, nbase):
     if c.get("flow"):
         t, st = c["flow"]
         o.append(f'<section class="section" style="padding-bottom:0"><div class="wrap"><h2>{t}</h2><ol class="flow" style="--n:{len(st)}">' + "".join(f'<li><b>{a}</b><span>{b}</span></li>' for a, b in st) + '</ol></div></section>')
+    if c.get("shift"):
+        x = c["shift"]
+        side = lambda t: f'<figure><figcaption><h3>{t[2]}</h3><p>{t[3]}</p></figcaption>{zoom(t[0], t[1], "shift", cls="browser")}</figure>'
+        rows = "".join(f'<tr><th scope="row">{k}</th><td data-l="Before">{p}</td><td data-l="After">{q}</td></tr>' for k, p, q in x["rows"])
+        opts = "".join(f'<figure>{zoom(s, "Ration screen, " + t.lower(), "shift", cls="browser")}<figcaption style="margin-top:14px">{t}</figcaption></figure>' for s, t in x["options"])
+        o.append(f'<section class="section"><div class="wrap">{head(x["h"], x["intro"])}<div class="shift">{side(x["before"])}{side(x["after"])}</div><table class="changes"><thead><tr><th scope="col">What changed</th><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody>{rows}</tbody></table><div class="options"><h3>{x["options_h"]}</h3><p>{x["options_p"]}</p><div class="pair" style="gap:clamp(24px,3vw,48px)">{opts}</div></div></div></section>')
     ds = c["decisions"]
     if any(d["pics"] for d in ds):
         r = []
@@ -101,7 +108,7 @@ def story(c, base, nxt, nbase):
     else:
         inner = f'<div class="why-list n{len(ds)}">' + "".join(f'<article><h3>{d["title"]}</h3><p>{d["why"]}</p><p class="cost"><strong>The trade-off.</strong> {d["cost"]}</p></article>' for d in ds) + '</div>'
     word = {3: "Three", 4: "Four"}[len(ds)]
-    o.append(f'<section class="section"><div class="wrap"><div class="head"><h2>{word} decisions that shaped it</h2></div>{inner}</div></section>')
+    o.append(f'<section class="section{" mist" if c.get("shift") else ""}"><div class="wrap"><div class="head"><h2>{word} decisions that shaped it</h2></div>{inner}</div></section>')
     if c.get("film"):
         v, p, t = c["film"]
         o.append(f'<section class="section mist"><div class="wrap"><figure class="film"><video controls playsinline preload="none" poster="@/{p}" width="1280" height="720" src="@/{v}"></video><figcaption>{t}</figcaption></figure></div></section>')
@@ -215,5 +222,4 @@ contact = f'''<section class="case-top" style="padding-bottom:var(--section)"><d
 <div><p class="lead">A role, a project or a second opinion on a design team. I’m happy to talk about any of them.</p><dl class="meta" style="margin-top:32px"><dt>Email</dt><dd><a href="mailto:a2jeet@gmail.com">a2jeet@gmail.com</a></dd><dt>Phone</dt><dd><a href="tel:+919971675324">+91 99716 75324</a></dd><dt>LinkedIn</dt><dd><a href="{LI}">linkedin.com/in/a2jeet</a></dd><dt>Location</dt><dd>Greater Noida West, India</dd><dt>Time zone</dt><dd>India, UTC+5:30</dd></dl><div class="actions"><a class="btn line" href="@/{CV}">Download résumé</a></div></div></div></div></section>'''
 write("contact/index.html", "Contact | Ajeet Kumar", "Email, phone, LinkedIn and résumé for Ajeet Kumar, UI/UX design manager.", contact, "contact", close=False)
 
-open(os.path.join(ROOT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{u}</loc></url>\n" for u in sorted(pages, key=len)) + '</urlset>\n')
 print(len(pages), "pages built")

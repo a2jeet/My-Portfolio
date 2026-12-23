@@ -11,7 +11,7 @@ A static site: plain HTML, one stylesheet, one small script. No framework, and n
 | Colours, type and spacing for the whole site | the tokens at the top of `assets/css/site.css` | nothing, just save |
 | Résumé | replace `assets/docs/Ajeet-Kumar-Resume.pdf`, same name | nothing |
 
-The build script needs Python 3 and Pillow (`pip install pillow`). It rewrites every `index.html` and `sitemap.xml`,
+The build script needs Python 3 and Pillow (`pip install pillow`). It rewrites every `index.html`,
 so make text changes in `tools/`, not in the HTML files.
 
 ## Look at it locally
@@ -23,8 +23,13 @@ Then open http://localhost:8080
 ## Design system
 
 - Typeface: Mona Sans, variable weight and width, hosted in `assets/fonts/` (open licence included)
-- Colour: ink `#13201b`, green `#0b4a37`, marigold `#f5b800`, mist `#edf1ef`, white
-- Marigold marks trade-offs and the main action on green. Use it sparingly.
+- Colour: ink `#15131f`, iris `#4b33f0`, lilac `#e6e1ff`, coral `#ff6b4a`, mist `#f4f3f8`, white
+- Iris is for actions and key numbers, lilac for results. Coral marks trade-offs only.
+
+## Search engines
+
+Every page carries a `noindex` tag, set once in `tools/build.py`. Remove that line and rebuild to be listed again.
+Keep `robots.txt` open: crawlers must be able to read a page to see the tag.
 
 ## Folders
 
