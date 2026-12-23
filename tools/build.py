@@ -88,8 +88,9 @@ def screen(src, alt, frame, group):
 def story(c, base, nxt, nbase):
     o = []
     meta = "".join(f'<dt>{k}</dt><dd>{v}</dd>' for k, v in c["meta"])
+    note = f'<div class="renamed">{img(*c["note"][:2])}<p>{c["note"][2]}</p></div>' if c.get("note") else ""
     back = ("work/uiux/index.html", "All product case studies") if base == "projects/" else ("work/website/index.html", "All websites")
-    o.append(f'<section class="case-top"><div class="wrap"><a class="back" href="@/{back[0]}">{back[1]}</a><h1>{c["title"]}</h1><div class="row"><p class="lead">{c["intro"]}</p><dl class="meta">{meta}</dl></div></div></section>')
+    o.append(f'<section class="case-top"><div class="wrap"><a class="back" href="@/{back[0]}">{back[1]}</a><h1>{c["title"]}</h1><div class="row"><div><p class="lead">{c["intro"]}</p>{note}</div><dl class="meta">{meta}</dl></div></div></section>')
     if c.get("tall"): o.append(f'<div class="wrap cover"><div class="pair" style="gap:24px">{img(c["cover"], c["cover_alt"], True)}{img(*c["extra"])}</div></div>')
     else: o.append(f'<div class="cover">{img(c["cover"], c["cover_alt"], True)}</div>')
     if c["numbers"]:

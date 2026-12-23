@@ -40,7 +40,8 @@ CASES = [
   card="Parking, shuttle, valet and car rental, joined into one journey for the traveller and the attendant holding their keys.",
   proof="Four services, two roles, one shared system",
   intro="Travellers leave a car, catch a shuttle, fly and come back. Yoda connects those steps, and gives attendants the tools to look after every car and key in between.",
-  meta=[("Client","Yoda"),("My role","UX and UI design"),("Platform","Mobile, traveller and attendant apps"),("Sector","Airport mobility")],
+  note=("assets/img/clients/kodacars.webp","KodaCars logo","Yoda Cars is now KodaCars. This project was designed under the original name, so the screens show the Yoda brand."),
+  meta=[("Client","KodaCars, formerly Yoda Cars"),("My role","UX and UI design"),("Platform","Mobile, traveller and attendant apps"),("Sector","Airport mobility")],
   cover=S+"yoda-banner.webp", cover_alt="Four Yoda app screens in front of an airport terminal at night",
   numbers=[("4","services in one trip: parking, shuttle, valet and car rental"),("2","apps, one for travellers and one for attendants, sharing a design system"),("3","stages always in view: parking gate, valet, shuttle")],
   problem_h="Handing a stranger your keys is the worst part of the trip.",
@@ -307,7 +308,7 @@ EVENT=[("1","InsurTech booth and standee","One headline to stop people, one diag
 CLIENTS=[("Sagicor","sagicor.webp","",False), ("Colina Insurance","colina.webp","projects/colina/",False), ("United Automobile Insurance Company","uaic.webp","",False), ("Xponance","xponance.webp","",False), ("Aapryl","aapryl.webp","",False),
  ("BFC Software","bfc.webp","projects/bfc/",False), ("AutoCrib","autocrib.webp","",False), ("Cloudnine Hospitals","cloudnine.webp","",False), ("e-Sprinto","esprinto.webp","work/website/esprinto/",False), ("Bambucorn","bambucorn.webp","projects/bambucorn/",False),
  ("Caribbean Assurance Brokers","cab.webp","work/website/cab/",False), ("SOLIDWORKS","solidworks.webp","",False), ("Garuda Aviation","garuda.webp","",False), ("AXA","axa.svg","",False), ("Animal Health International","ahi.webp","projects/ahi/",False),
- ("Extreme Networks","extreme.webp","",False), ("Kodacars","","",True), ("Informatica","informatica.svg","",True), ("FSI","","",True), ("Symantec","symantec.svg","",True)]
+ ("Extreme Networks","extreme.webp","",False), ("KodaCars","kodacars.webp","projects/yoda/",False), ("Informatica","informatica.svg","",True), ("FSI","","",True), ("Symantec","symantec.svg","",True)]
 SKILLS=[("Discover","Find the real problem",["Stakeholder alignment","User research","Journey mapping","Heuristic evaluation"]),
  ("Define","Give it a shape",["Information architecture","User flows","Wireframing","Content hierarchy"]),
  ("Design","Make it clear",["UI and interaction design","Design systems and UI kits","Responsive web and mobile","Prototyping","Accessibility (WCAG)"]),

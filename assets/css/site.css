@@ -115,6 +115,9 @@ a:hover{text-decoration-thickness:2px}
 .back{font-weight:540;color:var(--soft)}
 .case-top h1{margin-top:20px;max-width:17ch}
 .case-top .row{display:grid;grid-template-columns:7fr 5fr;gap:var(--s4) var(--s5);margin-top:var(--s4);align-items:start}
+.renamed{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:28px;padding:18px 22px;background:var(--mist);max-width:60ch}
+.renamed img{width:150px;height:auto;flex:none}
+.renamed p{flex:1 1 260px}
 .meta{display:grid;grid-template-columns:auto 1fr;gap:8px 28px}
 .meta dt{color:var(--soft)}
 .meta dd{font-weight:560}
