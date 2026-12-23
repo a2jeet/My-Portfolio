@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Builds every HTML page from content.py. Needs Python 3 and Pillow (pip install pillow).
 Run from anywhere:  python3 tools/build.py"""
-import os, html, json
+import os, html, json, re, hashlib
 from PIL import Image
 from content import *
 
@@ -22,6 +22,13 @@ def img(src, alt="", eager=False, cls=""):
 def zoom(src, alt, group, big=None, cls=""):
     return f'<a href="@/{big or src}" data-zoom="{group}"' + (f' class="{cls}"' if cls else '') + f'>{img(src, alt)}</a>'
 
+_ver = {}
+def stamp(m):
+    """Adds ?v=<hash of the file> so browsers never mix a new page with an old stylesheet, script or image."""
+    p = m.group(1)
+    if p not in _ver:
+        with open(os.path.join(ROOT, p), "rb") as f: _ver[p] = hashlib.md5(f.read()).hexdigest()[:8]
+    return f"@/{p}?v={_ver[p]}"
 def write(path, title, desc, body, nav="", close=True, og="assets/site/og-image.jpg", ld=""):
     depth = path.count("/")
     rel = "/".join([".."] * depth) or "."
@@ -63,7 +70,7 @@ def write(path, title, desc, body, nav="", close=True, og="assets/site/og-image.
 '''
     out = os.path.join(ROOT, path)
     os.makedirs(os.path.dirname(out), exist_ok=True)
-    open(out, "w", encoding="utf-8").write(doc.replace("@/", rel + "/"))
+    open(out, "w", encoding="utf-8").write(re.sub(r'@/(assets/(?:css|js|img|site|docs|work)/[^"?#]+)', stamp, doc).replace("@/", rel + "/"))
     pages.append(url)
 
 def head(h, p=""): return f'<div class="head"><h2>{h}</h2>' + (f'<p>{p}</p>' if p else '') + '</div>'
@@ -138,7 +145,7 @@ def story(c, base, nxt, nbase):
     else:
         rel = f'<p style="margin-top:20px"><a href="@/{c["related"][1]}">{c["related"][0]}</a></p>' if c.get("related") else ''
         o.append(f'<section class="section"><div class="wrap split"><h2>What I took from it</h2><div class="prose soft"><p>{c["lesson"]}</p>{rel}</div></div></section>')
-    o.append(f'<section class="section mist"><div class="wrap"><a class="next" href="@/{nbase}{nxt["slug"]}/index.html"><div><p class="soft">Next project</p><h2>{nxt["title"]}</h2></div>{img(nxt["cover"], nxt["cover_alt"])}</a></div></section>')
+    o.append(f'<section class="section mist"><div class="wrap"><a class="next" href="@/{nbase}{nxt["slug"]}/index.html"><div><p class="soft">Next project</p><h2>{nxt["title"]}</h2></div>{img(nxt["cover"], nxt["cover_alt"]).replace("<img", "<img style=\"object-position:" + nxt.get("pos", "50% 50%") + "\"")}</a></div></section>')
     write(f'{base}{c["slug"]}/index.html', f'{c["name"]} | Ajeet Kumar', c["card"], "\n".join(o), "work")
 
 for i, c in enumerate(CASES): story(c, "projects/", CASES[(i + 1) % len(CASES)], "projects/")
@@ -167,12 +174,12 @@ ai = '''<ol class="steps"><li><h3>Explore wider</h3><p>Figma AI, Firefly, Gemini
 <li><h3>Review by hand</h3><p>A designer checks every output for accuracy, brand and accessibility. Nothing generated ships without a person’s name behind it.</p></li></ol>'''
 ld = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "Person", "name": "Ajeet Kumar", "jobTitle": "UI/UX Design Manager", "url": SITE, "email": "a2jeet@gmail.com", "worksFor": {"@type": "Organization", "name": "Damco Solutions"}, "address": {"@type": "PostalAddress", "addressLocality": "Greater Noida West", "addressCountry": "IN"}, "sameAs": [LI]}, ensure_ascii=False) + '</script>\n'
 def client(n, f, h, t):
-    im = f'<img src="@/assets/img/clients/{f}" alt="{"" if t else e(n)}" loading="lazy">' if f else ""
+    im = f'<img src="@/assets/img/clients/{f}" alt="{"" if t else e(n)}" height="52" loading="lazy">' if f else ""
     inner = im + (f"<span>{n}</span>" if t else "")
     return f'<li>' + (f'<a href="@/{h}index.html">{inner}</a>' if h else f"<div>{inner}</div>") + '</li>'
 clients = '<ul class="clients">' + "".join(client(*c) for c in CLIENTS) + '</ul>'
 skills = '<ol class="skills">' + "".join(f'<li><h3>{a}</h3><p>{b}</p><ul>' + "".join(f"<li>{x}</li>" for x in l) + '</ul></li>' for a, b, l in SKILLS) + '</ol>'
-kit = '<div class="kit">' + "".join(f'<div><h3>{g}</h3><ul>' + "".join(f'<li><span><img src="@/assets/img/tools/{f}.svg" alt="" loading="lazy"></span>{n}</li>' for n, f in l) + '</ul></div>' for g, l in TOOLS) + '</div>'
+kit = '<div class="kit">' + "".join(f'<div><h3>{g}</h3><ul>' + "".join(f'<li><span><img src="@/assets/img/tools/{f}.svg" alt="" width="30" height="30" loading="lazy"></span>{n}</li>' for n, f in l) + '</ul></div>' for g, l in TOOLS) + '</div>'
 home = f'''<section class="hero"><div class="wrap"><h1>I lead design from the warehouse scanner to the conference stage.</h1>
 <div class="row"><p class="lead">I’m Ajeet Kumar, a UI/UX design manager. For 17+ years I’ve turned complicated products into clear ones, and built teams that do the same across product, brand, print and motion.</p>
 <div class="actions"><a class="btn" href="#work">See the work</a><a class="btn line" href="@/{CV}">Download résumé</a></div></div></div>

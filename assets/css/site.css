@@ -138,7 +138,7 @@ a:hover{text-decoration-thickness:2px}
 .pic.bare{padding:0;background:none}
 .pic.bare a{width:100%}
 .pic.bare img{width:100%}
-.pic.bare img[src$="bfc-pick.webp"]{border-radius:26px;box-shadow:0 0 0 8px var(--ink)}
+.pic.bare img[src*="bfc-pick.webp"]{width:calc(100% - 16px);margin:8px;border-radius:26px;box-shadow:0 0 0 8px var(--ink)}
 .pic a{display:block;min-width:0}
 .pic .browser{max-height:560px;overflow:hidden;width:100%}
 .phone{border-radius:22px;overflow:hidden;box-shadow:0 0 0 5px var(--ink);background:#fff;flex:0 1 240px}
@@ -204,8 +204,8 @@ details[open] summary{margin-bottom:var(--s4)}
 .clients li>*{height:clamp(112px,10.5vw,148px);display:flex;align-items:center;justify-content:center;gap:12px;padding:20px;text-decoration:none;text-align:center;line-height:1.2}
 .clients a:hover{background:var(--lilac)}
 .clients img{max-width:min(148px,100%);max-height:52px;width:auto}
-.clients img[src$="axa.svg"]{filter:grayscale(1) contrast(1.4);height:52px}
-.clients img[src$="symantec.svg"],.clients img[src$="informatica.svg"]{height:36px;width:36px}
+.clients img[src*="axa.svg"]{filter:grayscale(1) contrast(1.4);height:52px}
+.clients img[src*="symantec.svg"],.clients img[src*="informatica.svg"]{height:36px;width:36px}
 .clients span{font-weight:640;font-stretch:108%;font-size:1.12rem;letter-spacing:-.01em;text-wrap:balance}
 .skills{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1.5px solid var(--ink)}
 .skills>li{position:relative;padding:26px 20px 0 0}
@@ -219,7 +219,7 @@ details[open] summary{margin-bottom:var(--s4)}
 .kit li{display:flex;align-items:center;gap:14px;font-weight:540}
 .kit li span{flex:none;width:54px;height:54px;border-radius:10px;background:var(--mist);display:grid;place-items:center}
 .kit img{width:30px;height:30px;object-fit:contain}
-.kit img[src$="powerpoint.svg"]{width:34px;height:34px}
+.kit img[src*="powerpoint.svg"]{width:34px;height:34px}
 
 /* Legacy to new: a stage you wipe across. --x is set by the range input. */
 .stage{--x:50%;position:relative;height:clamp(300px,54vw,820px);overflow:hidden;user-select:none}

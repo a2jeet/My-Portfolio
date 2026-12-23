@@ -8,11 +8,14 @@ A static site: plain HTML, one stylesheet, one small script. No framework, and n
 |---|---|---|
 | Any project story, title, number or caption | `tools/content.py` | run `python3 tools/build.py` |
 | Home, About, Contact, header or footer | `tools/build.py` | run `python3 tools/build.py` |
-| Colours, type and spacing for the whole site | the tokens at the top of `assets/css/site.css` | nothing, just save |
-| Résumé | replace `assets/docs/Ajeet-Kumar-Resume.pdf`, same name | nothing |
+| Colours, type and spacing for the whole site | the tokens at the top of `assets/css/site.css` | run `python3 tools/build.py` |
+| Résumé | replace `assets/docs/Ajeet-Kumar-Resume.pdf`, same name | run `python3 tools/build.py` |
 
 The build script needs Python 3 and Pillow (`pip install pillow`). It rewrites every `index.html`,
 so make text changes in `tools/`, not in the HTML files.
+
+Each page links to its CSS, script and images with a version stamp (`?v=...`). After changing any of those files,
+run the build again so returning visitors get the new version.
 
 ## Look at it locally
 
