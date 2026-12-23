@@ -215,7 +215,7 @@ SITES = [
   lesson="A rebrand succeeds when people experience progress, not disruption. A new name earns attention. Continuity earns the next order."),
 
  dict(slug="colina", name="Colina Insurance", client="Colina Insurance",
-  title="155 years of trust, made easier to reach.",
+  title="A century of trust, made easier to reach.",
   card="A website for a long-established insurer that starts from people’s lives, not its product list.",
   proof="A heritage brand with a clearer front door",
   intro="Colina covers life, health and general insurance. The website had to carry a long history and still help someone find an answer in a few seconds.",
@@ -224,7 +224,7 @@ SITES = [
   numbers=[],
   problem_h="People arrive with a life event. Insurers answer with a product code.",
   problem=["A new baby, a new house, a worrying diagnosis. That is why people visit an insurer. Most insurance sites reply with a directory of plans.",
-           "The design needed to bridge the two without losing the authority people expect from a company with more than 155 years behind it."],
+           "The design needed to bridge the two without losing the authority people expect from a company whose roots go back more than a century."],
   decisions=[
    D("Name things the way customers do","Categories use everyday words, so people can find their place before they learn any insurance terms.","Internal product names move deeper into the site."),
    D("Earn trust before asking for action","Heritage, support and plain explanations come before quotes and forms.","The main call to action appears later than a sales team might like."),
@@ -301,3 +301,19 @@ EVENT=[("1","InsurTech booth and standee","One headline to stop people, one diag
  ("5","Insurance solutions stage","A stage backdrop meant to stay legible from the back row and on camera.",True),
  ("6","Agentic AI conference stage","A dense systems diagram, simplified until it can be read behind a speaker.",False),
  ("3","AI-powered insurance value chain","The whole offer in one arch, drawn so sales staff can point and explain.",False)]
+
+# ---- Home page: clients, skills, tools -------------------------------------
+# (name, logo file in assets/img/clients or "", link to a project or "", show the name beside the logo?)
+CLIENTS=[("AXA","axa.svg","",False),("SOLIDWORKS","solidworks.webp","",False),("Symantec","symantec.svg","",True),("Informatica","informatica.svg","",True),("Extreme Networks","extreme.webp","",False),
+ ("Sagicor","sagicor.webp","",False),("Colina Insurance","colina.webp","projects/colina/",False),("United Automobile Insurance Company","uaic.webp","",False),("Xponance","xponance.webp","",False),("Aapryl","aapryl.webp","",False),
+ ("BFC Software","bfc.webp","projects/bfc/",False),("AutoCrib","autocrib.webp","",False),("Cloudnine Hospitals","cloudnine.webp","",False),("e-Sprinto","esprinto.webp","work/website/esprinto/",False),("Bambucorn","bambucorn.webp","projects/bambucorn/",False),
+ ("Caribbean Assurance Brokers","","work/website/cab/",True),("Animal Health International","","projects/ahi/",True),("Kodacars","","",True),("Garuda Aviation","","",True),("FSI","","",True)]
+SKILLS=[("Discover","Find the real problem",["Stakeholder alignment","User research","Journey mapping","Heuristic evaluation"]),
+ ("Define","Give it a shape",["Information architecture","User flows","Wireframing","Content hierarchy"]),
+ ("Design","Make it clear",["UI and interaction design","Design systems and UI kits","Responsive web and mobile","Prototyping","Accessibility (WCAG)"]),
+ ("Deliver","Get it built right",["Usability testing","Developer handoff","Design QA","Prepress and production files"]),
+ ("Lead","Keep it good",["Team planning and hiring","Critique and mentoring","Brand governance","Agile and Scrum delivery"])]
+TOOLS=[("Design",[("Figma","figma"),("Photoshop","photoshop"),("Illustrator","illustrator"),("InDesign","indesign"),("Adobe XD","xd"),("Sketch","sketch"),("Webflow","webflow"),("Canva","canva")]),
+ ("Motion and decks",[("Premiere Pro","premiere"),("After Effects","aftereffects"),("PowerPoint","powerpoint")]),
+ ("AI",[("ChatGPT","chatgpt"),("Claude","claude"),("Gemini","gemini"),("Midjourney","midjourney")]),
+ ("Planning and teamwork",[("Jira","jira"),("Linear","linear"),("Basecamp","basecamp"),("Notion","notion"),("Asana","asana"),("Trello","trello"),("Confluence","confluence"),("Miro","miro")])]

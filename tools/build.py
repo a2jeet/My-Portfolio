@@ -166,14 +166,24 @@ ai = '''<ol class="steps"><li><h3>Explore wider</h3><p>Figma AI, Firefly, Gemini
 <li><h3>Produce faster</h3><p>Image variations, draft copy and repetitive production work take less time, so more of it goes into the idea.</p></li>
 <li><h3>Review by hand</h3><p>A designer checks every output for accuracy, brand and accessibility. Nothing generated ships without a person’s name behind it.</p></li></ol>'''
 ld = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "Person", "name": "Ajeet Kumar", "jobTitle": "UI/UX Design Manager", "url": SITE, "email": "a2jeet@gmail.com", "worksFor": {"@type": "Organization", "name": "Damco Solutions"}, "address": {"@type": "PostalAddress", "addressLocality": "Greater Noida West", "addressCountry": "IN"}, "sameAs": [LI]}, ensure_ascii=False) + '</script>\n'
+def client(n, f, h, t):
+    im = f'<img src="@/assets/img/clients/{f}" alt="{"" if t else e(n)}" loading="lazy">' if f else ""
+    inner = im + (f"<span>{n}</span>" if t else "")
+    return f'<li>' + (f'<a href="@/{h}index.html">{inner}</a>' if h else f"<div>{inner}</div>") + '</li>'
+clients = '<ul class="clients">' + "".join(client(*c) for c in CLIENTS) + '</ul>'
+skills = '<ol class="skills">' + "".join(f'<li><h3>{a}</h3><p>{b}</p><ul>' + "".join(f"<li>{x}</li>" for x in l) + '</ul></li>' for a, b, l in SKILLS) + '</ol>'
+kit = '<div class="kit">' + "".join(f'<div><h3>{g}</h3><ul>' + "".join(f'<li><span><img src="@/assets/img/tools/{f}.svg" alt="" loading="lazy"></span>{n}</li>' for n, f in l) + '</ul></div>' for g, l in TOOLS) + '</div>'
 home = f'''<section class="hero"><div class="wrap"><h1>I lead design from the warehouse scanner to the conference stage.</h1>
 <div class="row"><p class="lead">I’m Ajeet Kumar, a UI/UX design manager. For 17+ years I’ve turned complicated products into clear ones, and built teams that do the same across product, brand, print and motion.</p>
 <div class="actions"><a class="btn" href="#work">See the work</a><a class="btn line" href="@/{CV}">Download résumé</a></div></div></div>
 <div class="scale" tabindex="0" role="region" aria-label="Work at five sizes"><ol>{"".join(f'<li><a href="@/{h}index.html">{img(s, "", True)}<span>{t}</span></a></li>' for h, s, t in scale)}</ol></div></section>
 <section class="section"><div class="wrap"><dl class="facts">{"".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in facts)}</dl></div></section>
-<section class="section" id="work" style="padding-top:0"><div class="wrap">{head("Hard problems, made easy to use", "Six products from insurance, logistics, utilities, FinTech, agriculture and travel. Each story covers the problem, the decisions and what they cost.")}{case_grid()}</div></section>
+<section class="section mist"><div class="wrap">{head("Brands I’ve designed for", "Insurers, software companies, manufacturers and start-ups, across products, websites and campaigns.")}{clients}</div></section>
+<section class="section" id="work"><div class="wrap">{head("Hard problems, made easy to use", "Six products from insurance, logistics, utilities, FinTech, agriculture and travel. Each story covers the problem, the decisions and what they cost.")}{case_grid()}</div></section>
 <section class="section mist"><div class="wrap">{head("One lead for the whole design brief", "Products, campaigns and events often end up with different suppliers and different standards. I run them as one practice.")}{range_table()}</div></section>
-<section class="section"><div class="wrap split"><div><h2>How I lead a design team</h2><p class="soft" style="margin-top:20px;max-width:38ch">I manage the team and the standard. I also stay close enough to the craft to fix the spacing myself.</p></div>{points(lead_pts)}</div></section>
+<section class="section"><div class="wrap">{head("Skills, in the order the work needs them", "Good design is a process before it is a picture. These are the skills I bring to each stage.")}{skills}</div></section>
+<section class="section mist"><div class="wrap split"><div><h2>How I lead a design team</h2><p class="soft" style="margin-top:20px;max-width:38ch">I manage the team and the standard. I also stay close enough to the craft to fix the spacing myself.</p></div>{points(lead_pts)}</div></section>
+<section class="section"><div class="wrap">{head("Tools I work with", "The tool matters less than the thinking, but knowing it well makes the thinking faster.")}{kit}</div></section>
 <section class="section mist"><div class="wrap">{head("AI speeds up the middle. People own both ends.", "AI tools are part of how my team works every day, with one rule: judgement stays with the designer.")}{ai}</div></section>'''
 write("index.html", "Ajeet Kumar | UI/UX Design Manager", "UI/UX design manager with 17+ years across product UX, design systems, branding, print, presentations and motion. Leads around 10 designers at Damco Solutions.", home, ld=ld)
 
