@@ -93,10 +93,15 @@ def story(c, base, nxt, nbase):
         o.append(f'<section class="section" style="padding-bottom:0"><div class="wrap"><h2>{t}</h2><ol class="flow" style="--n:{len(st)}">' + "".join(f'<li><b>{a}</b><span>{b}</span></li>' for a, b in st) + '</ol></div></section>')
     if c.get("shift"):
         x = c["shift"]
-        side = lambda t: f'<figure><figcaption><h3>{t[2]}</h3><p>{t[3]}</p></figcaption>{zoom(t[0], t[1], "shift", cls="browser")}</figure>'
-        rows = "".join(f'<tr><th scope="row">{k}</th><td data-l="Before">{p}</td><td data-l="After">{q}</td></tr>' for k, p, q in x["rows"])
-        opts = "".join(f'<figure>{zoom(s, "Ration screen, " + t.lower(), "shift", cls="browser")}<figcaption style="margin-top:14px">{t}</figcaption></figure>' for s, t in x["options"])
-        o.append(f'<section class="section"><div class="wrap">{head(x["h"], x["intro"])}<div class="shift">{side(x["before"])}{side(x["after"])}</div><table class="changes"><thead><tr><th scope="col">What changed</th><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody>{rows}</tbody></table><div class="options"><h3>{x["options_h"]}</h3><p>{x["options_p"]}</p><div class="pair" style="gap:clamp(24px,3vw,48px)">{opts}</div></div></div></section>')
+        p = "assets/img/screens/ahi-x-"
+        rows = "".join(f'<article class="zoomed"><h3>{t}</h3><div class="swap"><figure><div class="crop old">{img(p+k+"-before.webp", "Legacy: " + q)}</div><figcaption><b>Before</b> {q}</figcaption></figure><figure><div class="crop new">{img(p+k+"-after.webp", "New: " + r)}</div><figcaption><b>After</b> {r}</figcaption></figure></div></article>' for k, t, q, r in x["rows"])
+        radios = "".join(f'<input type="radio" name="layout" id="lay{n}"{" checked" if n == 0 else ""}>' for n in range(len(x["options"])))
+        labels = "".join(f'<label for="lay{n}">{t}</label>' for n, (_, t, _) in enumerate(x["options"]))
+        opts = "".join(f'<figure>{zoom(s, t + " layout of the ration screen", "layouts", cls="browser")}<figcaption>{d}</figcaption></figure>' for s, t, d in x["options"])
+        o.append(f'''<section class="section shift"><div class="wrap">{head(x["h"], x["intro"])}</div>
+<div class="stage" id="wipe"><div class="side then"><span class="tag">Before</span>{img(*x["before"])}</div><div class="side now"><span class="tag">After</span>{img(*x["after"])}</div><div class="handle" aria-hidden="true"><i></i></div><input type="range" min="0" max="100" value="50" aria-label="Move between the legacy screen and the new screen"></div>
+<div class="wrap"><p class="soft" style="margin-top:16px">{x["note"]}</p><div class="zooms">{rows}</div>
+<div class="layouts">{radios}<div class="bar"><h3>{x["options_h"]}</h3><div class="switch">{labels}</div></div><div class="frames">{opts}</div></div></div></section>''')
     ds = c["decisions"]
     if any(d["pics"] for d in ds):
         r = []

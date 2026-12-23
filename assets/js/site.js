@@ -30,6 +30,12 @@
   /* Only one video plays at a time. */
   var vids = document.querySelectorAll('video');
   vids.forEach(function (v) { v.addEventListener('play', function () { vids.forEach(function (o) { if (o !== v) o.pause(); }); }); });
+  /* Before and after wipe. Dragging or arrow keys move the line. */
+  var w = document.getElementById('wipe');
+  if (w) {
+    var r = w.querySelector('input'), move = function () { w.style.setProperty('--x', r.value + '%'); };
+    r.addEventListener('input', move); move();
+  }
   /* 2. Contact form: opens the visitor's email app with the message filled in. */
   var f = document.getElementById('contact-form');
   if (f) f.addEventListener('submit', function (e) {

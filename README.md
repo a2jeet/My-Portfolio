@@ -23,7 +23,7 @@ Then open http://localhost:8080
 ## Design system
 
 - Typeface: Mona Sans, variable weight and width, hosted in `assets/fonts/` (open licence included)
-- Colour: ink `#15131f`, iris `#4b33f0`, lilac `#e6e1ff`, coral `#ff6b4a`, mist `#f4f3f8`, white
+- Colour: ink `#15131f`, iris `#4b33f0` (actions), lilac `#e6e1ff`, coral `#ff6b4a`, mist `#f4f3f8`, white
 - Iris is for actions and key numbers, lilac for results. Coral marks trade-offs only.
 
 ## Search engines
