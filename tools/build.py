@@ -181,7 +181,7 @@ def client(n, f, h, t):
 clients = '<ul class="clients">' + "".join(client(*c) for c in CLIENTS) + '</ul>'
 skills = '<ol class="skills">' + "".join(f'<li><h3>{a}</h3><p>{b}</p><ul>' + "".join(f"<li>{x}</li>" for x in l) + '</ul></li>' for a, b, l in SKILLS) + '</ol>'
 kit = '<div class="kit">' + "".join(f'<div><h3>{g}</h3><ul>' + "".join(f'<li><span><img src="@/assets/img/tools/{f}.svg" alt="" width="30" height="30" loading="lazy"></span>{n}</li>' for n, f in l) + '</ul></div>' for g, l in TOOLS) + '</div>'
-home = f'''<section class="hero"><div class="wrap"><h1>I lead design from the warehouse scanner to the conference stage.</h1>
+home = f'''<section class="hero"><div class="wrap"><h1>I lead design for every screen, page and stage.</h1>
 <div class="row"><p class="lead">I’m Ajeet Kumar, a UI/UX design manager. For 17+ years I’ve turned complicated products into clear ones, and built teams that do the same across product, brand, print and motion.</p>
 <div class="actions"><a class="btn" href="#work">See the work</a><a class="btn line" href="@/{CV}">Download résumé</a></div></div></div>
 <div class="scale" tabindex="0" role="region" aria-label="Work at five sizes"><ol>{"".join(f'<li><a href="@/{h}index.html">{img(s, "", True)}<span>{t}</span></a></li>' for h, s, t in scale)}</ol></div></section>
